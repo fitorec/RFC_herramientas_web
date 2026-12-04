@@ -10,15 +10,15 @@ Herramientas para el manejo del **RFC** en el desarrollo web, estas actualmente 
 
 El **RFC** es una clave que tiene toda Persona física en México que realice alguna actividad licita que este obligada a pagar impuestos o toda Persona moral sin excepción (contribuyentes)`:¬S`.
 
-Esta clave se genera con 10 caracteres alfanuméricos obtenidos de los datos personales del contribuyente o persona física como su nombre y fecha de nacimiento; o nombre y fecha de origen de la persona moral.
+Esta clave se genera con 10 caracteres alfanuméricos (9 para personas morales) obtenidos de los datos personales del contribuyente o persona física como su nombre y fecha de nacimiento; o nombre y fecha de origen de la persona moral.
 
-Más los 4 dígitos se le conoce como _homoclave,_ esta la designa el **SAT**, dependiendo de algunos factores que realiza el **SAT**, la regla de validación quedaría como.
+Más los 3 caracteres a los que se les conoce como _homoclave,_ la cual designa el **SAT**, dependiendo de algunos factores que realiza el **SAT**, la regla de validación quedaría como.
 
 **Nota:** Los caracteres deben de estar en mayúsculas sin acentos ni diéresis.
 
 Y se determina de la siguiente manera: 
 
-Por ejemplo para el **VECJ880326 XXXX**
+Por ejemplo para el **VECJ880326 XXX**
 
 ## Sección Nombre
 
@@ -31,9 +31,11 @@ Los 4 primeros dígitos son:
 
 > De no existir algun apellido se utiliza una (**X**).
 
+> En las personas morales esta sección es de 3 letras y también puede contener el signo **&**.
+
 Por el momento una expresión de validación seria:
 
-	^[a-z]{4}
+	^[A-Z&]{3,4}
 
 ## Sección Fecha de nacimiento
 
@@ -56,13 +58,13 @@ La siguiente parte le corresponde a la fecha de nacimiento la cual esta dividido
 
 ## Sección _homoclave_
 
-Los últimos 4 dígitos(**XXXX**) es la _homoclave_, la cual se puede validar como:
+Los últimos 3 caracteres(**XXX**) son la _homoclave_, la cual se puede validar como:
 
-	[a-z0-9]{4}	
+	[A-Z0-9]{3}
 
 Finalmente la expresión de validación para una RFC con _homoclave_ seria:
 
-	^[A-Z]{4}([0-9]{2})(1[0-2]|0[1-9])([0-3][0-9])([ -]?)([A-Z0-9]{4})$
+	^[A-Z&]{3,4}([0-9]{2})(1[0-2]|0[1-9])([0-3][0-9])([ -]?)([A-Z0-9]{3})$
 
 # Un poco de PHP.
 
@@ -76,15 +78,15 @@ Finalmente la expresión de validación para una RFC con _homoclave_ seria:
  * @link http://php.net/manual/en/function.preg-match.php
  */
 function validarRFC($rfc)
-	$regex = '/^[A-Z]{4}([0-9]{2})(1[0-2]|0[1-9])([0-3][0-9])([ -]?)([A-Z0-9]{4})$/';
+	$regex = '/^[A-Z&]{3,4}([0-9]{2})(1[0-2]|0[1-9])([0-3][0-9])([ -]?)([A-Z0-9]{3})$/';
 	return preg_match($regex, $rfc);
 }//fin función
 
 /* probando la validacion */
-if( validarRFC('VECJ880326 XXXX') ) {
-	echo 'RFC <b>VECJ880326 XXXX</b> Valido';
+if( validarRFC('VECJ880326 XXX') ) {
+	echo 'RFC <b>VECJ880326 XXX</b> Valido';
 } else {
-	echo 'RFC <b>VECJ880326 XXXX</b> inValido';
+	echo 'RFC <b>VECJ880326 XXX</b> inValido';
 }
 
 ```
